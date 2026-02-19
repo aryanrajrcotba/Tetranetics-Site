@@ -1,0 +1,81 @@
+<header class="relative bg-white shadow-sm border-b border-gray-100 font-sans">
+    <div class="flex justify-between items-center p-4">
+        <div class="flex items-center gap-2">
+            <img src="Tlogo.jpg" alt="Tetranetics" class="logo-img h-10 w-auto object-contain">
+            <span class="font-bold text-xl tracking-tight text-gray-800">Tetranetics</span>
+        </div>
+        <button (click)="onToggle()"
+            class="p-2 hover:bg-gray-100 rounded-lg transition-colors focus:outline-none focus:ring-2 focus:ring-emerald-500 z-50 relative">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-gray-700" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor">
+                <path *ngIf="!isMenuOpen" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M4 6h16M4 12h16m-7 6h7" />
+                <path *ngIf="isMenuOpen" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M6 18L18 6M6 6l12 12" />
+            </svg>
+        </button>
+    </div>
+
+    <!-- Side Menu Overlay -->
+    <div *ngIf="isMenuOpen" (click)="closeMenu()" class="fixed inset-0 bg-black/50 z-40 transition-opacity"></div>
+
+    <!-- Side Menu Drawer -->
+    <div [class.translate-x-full]="!isMenuOpen" [class.translate-x-0]="isMenuOpen"
+        class="fixed top-0 right-0 h-full w-80 bg-white shadow-2xl z-40 transform transition-transform duration-300 ease-in-out flex flex-col pt-20 pb-6 px-6 overflow-y-auto">
+
+        <!-- Search Bar -->
+        <div class="mb-6 relative">
+            <input type="text" placeholder="Search"
+                class="w-full bg-gray-50 border border-gray-100 rounded-full py-2.5 pl-10 pr-4 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 transition-all font-medium text-gray-700 placeholder-gray-400">
+            <svg xmlns="http://www.w3.org/2000/svg"
+                class="h-5 w-5 text-gray-400 absolute left-3 top-1/2 transform -translate-y-1/2" fill="none"
+                viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+        </div>
+
+        <!-- Menu Items -->
+        <div class="flex-1 space-y-1">
+            <div *ngFor="let item of menuItems">
+                <!-- Parent Item -->
+                <div (click)="toggleSubMenu(item)"
+                    class="flex justify-between items-center py-3 px-2 rounded-lg cursor-pointer hover:bg-gray-50 transition-colors group">
+                    <span class="font-bold text-gray-900 group-hover:text-emerald-700 transition-colors">{{ item.title
+                        }}</span>
+                    <svg *ngIf="item.children" [class.rotate-180]="item.isOpen"
+                        class="h-4 w-4 text-gray-400 transform transition-transform duration-200" fill="none"
+                        viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                    </svg>
+                    <svg *ngIf="!item.children" class="h-4 w-4 text-gray-400" fill="none" viewBox="0 0 24 24"
+                        stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                    </svg>
+                </div>
+
+                <!-- Children Items -->
+                <div *ngIf="item.children && item.isOpen" class="pl-4 space-y-1 mt-1 mb-2">
+                    <div *ngFor="let child of item.children"
+                        class="py-2 px-4 rounded-md text-sm cursor-pointer transition-colors"
+                        [ngClass]="child === 'Product 1' ? 'bg-green-50 text-green-700 font-medium' : 'text-gray-600 hover:text-gray-900 hover:bg-gray-50'">
+                        {{ child }}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Logout -->
+        <div class="mt-auto border-t border-gray-100 pt-6">
+            <button
+                class="flex items-center gap-3 text-red-600 font-medium hover:text-red-700 transition-colors w-full px-2 py-2 rounded-lg hover:bg-red-50">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
+                    stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+                </svg>
+                Log out
+            </button>
+        </div>
+    </div>
+</header>
