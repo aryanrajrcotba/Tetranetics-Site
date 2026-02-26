@@ -1,16 +1,18 @@
 import { Component, Output, EventEmitter } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { RouterModule } from '@angular/router';
 
 interface MenuItem {
     title: string;
     isOpen?: boolean;
     children?: string[];
+    link?: string;
 }
 
 @Component({
     selector: 'app-header',
     standalone: true,
-    imports: [CommonModule],
+    imports: [CommonModule, RouterModule],
     templateUrl: './header.html',
     styleUrl: './header.css'
 })
@@ -19,7 +21,7 @@ export class Header {
     isMenuOpen = false;
 
     menuItems: MenuItem[] = [
-        { title: 'About Me' },
+        { title: 'About Me', link: '/' },
         {
             title: 'Products',
             isOpen: true,
@@ -28,7 +30,7 @@ export class Header {
         { title: 'Segments' },
         { title: 'Solutions' },
         { title: 'Blogs' },
-        { title: 'Contact Us' },
+        { title: 'Contact Us', link: '/contact' },
         { title: 'Communication' }
     ];
 

@@ -1,0 +1,215 @@
+<div class="bg-white min-h-screen font-sans text-gray-800 relative cursor-default">
+    <app-header></app-header>
+
+    <!-- Hero Section -->
+    <section class="relative pt-32 pb-20 text-center max-w-7xl mx-auto overflow-hidden bg-green-50/30">
+        <div class="absolute inset-0 hero-bg pointer-events-none z-0 opacity-20"></div>
+        <div class="relative z-10 px-6">
+            <h4 class="text-green-600 font-bold text-lg mb-2">Say Hello</h4>
+            <h1 class="text-4xl md:text-5xl font-extrabold text-gray-900 mb-4">We're here for you</h1>
+            <div class="w-2 h-2 bg-green-500 rounded-full mx-auto animate-pulse"></div>
+        </div>
+    </section>
+
+    <!-- Enquiry Cards -->
+    <section class="py-12 px-6 max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div *ngFor="let enquiry of enquiries"
+                class="bg-white p-8 rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition-shadow">
+                <h3 class="font-bold text-xl mb-3 text-gray-900">{{ enquiry.title }}</h3>
+                <p class="text-gray-500 text-sm mb-4 leading-relaxed">{{ enquiry.desc }}</p>
+                <a [href]="'mailto:' + enquiry.email" class="text-green-700 font-bold hover:underline">{{ enquiry.email
+                    }}</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Locations -->
+    <section class="py-16 px-6 max-w-7xl mx-auto">
+        <div *ngFor="let region of locations" class="mb-16">
+            <h2 class="text-3xl font-bold text-gray-900 mb-8 border-b-2 border-green-600 inline-block pb-2">{{
+                region.region }}</h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-x-12 gap-y-10">
+                <div *ngFor="let office of region.offices"
+                    class="flex flex-col space-y-2 bg-white/50 p-6 rounded-2xl border border-gray-100 hover:shadow-sm transition-all">
+                    <h3 class="font-bold text-gray-900 text-lg">{{ office.city }}</h3>
+                    <p *ngIf="office.designation" class="text-gray-400 text-sm font-medium">{{ office.designation }}</p>
+                    <p *ngIf="office.address" class="text-gray-500 text-sm leading-relaxed max-w-md">{{ office.address
+                        }}</p>
+                    <div class="pt-2 flex flex-col gap-1">
+                        <p *ngIf="office.phone" class="text-green-700 font-bold text-sm">{{ office.phone }}</p>
+                        <p *ngIf="office.email" class="text-green-700 font-medium text-sm">{{ office.email }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Form -->
+    <section class="py-20 bg-gray-50 px-6">
+        <div class="max-w-3xl mx-auto bg-white p-8 md:p-12 rounded-3xl shadow-sm border border-gray-100">
+            <p class="text-gray-500 text-sm font-medium mb-2">Contact Us</p>
+            <h2 class="text-3xl font-bold text-gray-900 mb-10">Get in <span class="text-green-600">Touch</span></h2>
+
+            <form (ngSubmit)="onSubmit()" #f="ngForm" class="space-y-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="space-y-2">
+                        <label class="text-green-700 font-bold text-sm block">First Name</label>
+                        <input type="text" name="firstName" [(ngModel)]="contactForm.firstName"
+                            placeholder="Enter Your Name"
+                            class="w-full bg-gray-50 border-none rounded-xl p-4 text-gray-800 focus:ring-2 focus:ring-green-500 transition-all outline-none">
+                    </div>
+                    <div class="space-y-2">
+                        <label class="text-green-700 font-bold text-sm block">Last Name</label>
+                        <input type="text" name="lastName" [(ngModel)]="contactForm.lastName"
+                            placeholder="Enter Your Name"
+                            class="w-full bg-gray-50 border-none rounded-xl p-4 text-gray-800 focus:ring-2 focus:ring-green-500 transition-all outline-none">
+                    </div>
+                </div>
+
+                <div class="space-y-2">
+                    <label class="text-green-700 font-bold text-sm block">Email ID</label>
+                    <input type="email" name="email" [(ngModel)]="contactForm.email" placeholder="Enter Your Mail ID"
+                        class="w-full bg-gray-50 border-none rounded-xl p-4 text-gray-800 focus:ring-2 focus:ring-green-500 transition-all outline-none">
+                </div>
+
+                <div class="space-y-2">
+                    <label class="text-green-700 font-bold text-sm block">Contact Number</label>
+                    <div
+                        class="flex items-center bg-gray-50 rounded-xl overflow-hidden focus-within:ring-2 focus-within:ring-green-500 transition-all">
+                        <div class="flex items-center gap-2 px-4 py-4 border-r border-gray-200">
+                            <img src="https://flagcdn.com/w20/in.png" alt="India" class="w-5">
+                            <span class="text-gray-500 text-sm font-medium">+91</span>
+                        </div>
+                        <input type="text" name="phone" [(ngModel)]="contactForm.phone" placeholder="Enter Your Number"
+                            class="w-full bg-transparent border-none p-4 text-gray-800 outline-none">
+                    </div>
+                </div>
+
+                <div class="space-y-2">
+                    <label class="text-green-700 font-bold text-sm block">Select Product</label>
+                    <select name="product" [(ngModel)]="contactForm.product"
+                        class="w-full bg-gray-50 border-none rounded-xl p-4 text-gray-800 focus:ring-2 focus:ring-green-500 transition-all outline-none appearance-none cursor-pointer">
+                        <option>Product 1</option>
+                        <option>Product 2</option>
+                        <option>Product 3</option>
+                    </select>
+                </div>
+
+                <div class="space-y-2">
+                    <label class="text-green-700 font-bold text-sm block">Your Message</label>
+                    <textarea name="message" [(ngModel)]="contactForm.message" rows="4" placeholder="Enter Your Message"
+                        class="w-full bg-gray-50 border-none rounded-xl p-4 text-gray-800 focus:ring-2 focus:ring-green-500 transition-all outline-none resize-none"></textarea>
+                </div>
+
+                <button type="submit"
+                    class="w-full bg-green-700 hover:bg-green-800 text-white font-bold py-4 rounded-xl transition-all shadow-lg hover:shadow-xl transform hover:-translate-y-1">
+                    Send Message
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer class="bg-gray-50 pt-20 pb-10 relative">
+        <div class="max-w-6xl mx-auto px-6">
+
+            <!-- Consultation Banner -->
+            <div
+                class="bg-emerald-700 rounded-3xl p-8 md:p-12 flex flex-col md:flex-row items-center justify-between relative overflow-hidden mb-20 shadow-xl">
+                <!-- Background decorative circle -->
+                <div
+                    class="absolute -right-20 -top-20 w-80 h-80 bg-emerald-600 rounded-full opacity-50 pointer-events-none">
+                </div>
+
+                <div class="relative z-10 mb-6 md:mb-0 max-w-lg">
+                    <h3 class="text-white font-bold text-2xl md:text-3xl mb-3">Still confused? Need more information?
+                    </h3>
+                    <p class="text-emerald-100 text-sm md:text-base leading-relaxed">
+                        We will provide detailed Information about our services, types of work, and top projects.
+                    </p>
+                </div>
+
+                <button
+                    class="relative z-10 bg-transparent border border-white/30 hover:bg-white/10 text-white font-semibold py-3 px-8 rounded-full transition duration-300 flex items-center gap-2 group">
+                    Get consultation
+                    <svg xmlns="http://www.w3.org/2000/svg"
+                        class="h-5 w-5 transform group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"
+                        fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                    </svg>
+                </button>
+            </div>
+
+            <div
+                class="flex flex-col md:flex-row justify-between items-start gap-12 border-b border-gray-200 pb-12 mb-12">
+                <!-- INFO Links -->
+                <div>
+                    <h4 class="font-bold text-green-700 text-sm uppercase tracking-wider mb-6">INFO</h4>
+                    <ul class="space-y-4 text-gray-500 font-medium text-left">
+                        <li><a href="#" class="hover:text-green-600 transition-colors">About us</a></li>
+                        <li><a routerLink="/contact" class="hover:text-green-600 transition-colors">Contact Us</a></li>
+                        <li><a href="#" class="hover:text-green-600 transition-colors">Blog</a></li>
+                        <li><a href="#" class="hover:text-green-600 transition-colors">Careers</a></li>
+                    </ul>
+                </div>
+
+                <!-- Branding & Contact -->
+                <div class="text-right flex flex-col items-end">
+                    <div class="flex items-center justify-end gap-3 mb-6">
+                        <!-- Logo -->
+                        <div
+                            class="w-10 h-10 rounded-full bg-white border border-gray-200 flex items-center justify-center relative overflow-hidden">
+                            <img src="Tlogo.jpg" alt="Tetranetics" class="w-full h-full object-cover">
+                        </div>
+                        <span class="font-bold text-2xl text-gray-900 tracking-tight">Tetranetics</span>
+                    </div>
+
+                    <!-- Social Icons -->
+                    <div class="flex items-center justify-end gap-5 mb-8 text-gray-400">
+                        <a href="#" class="hover:text-blue-600 transition-colors">
+                            <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24">
+                                <path
+                                    d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+                            </svg>
+                        </a>
+                        <a href="#" class="hover:text-pink-600 transition-colors">
+                            <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24">
+                                <path
+                                    d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+                            </svg>
+                        </a>
+                        <a href="#" class="hover:text-gray-900 transition-colors">
+                            <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24">
+                                <path
+                                    d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                            </svg>
+                        </a>
+                        <a href="#" class="hover:text-blue-700 transition-colors">
+                            <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24">
+                                <path
+                                    d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+                            </svg>
+                        </a>
+                    </div>
+
+                    <div class="space-y-1 text-gray-500 font-medium whitespace-nowrap">
+                        <p>+917208026737</p>
+                        <p>sales@tetranetics.com</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Copyright & Legal -->
+            <div class="flex flex-col md:flex-row justify-between items-center text-sm text-gray-400">
+                <p>&copy; 2025 — Copyright</p>
+                <div class="flex gap-6 mt-4 md:mt-0">
+                    <a href="#" class="hover:text-gray-600 transition-colors">Privacy Policy</a>
+                    <a href="#" class="hover:text-gray-600 transition-colors">Terms of Use</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+</div>

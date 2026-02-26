@@ -39,7 +39,7 @@
         <div class="flex-1 space-y-1">
             <div *ngFor="let item of menuItems">
                 <!-- Parent Item -->
-                <div (click)="toggleSubMenu(item)"
+                <div (click)="item.children ? toggleSubMenu(item) : closeMenu()" [routerLink]="item.link"
                     class="flex justify-between items-center py-3 px-2 rounded-lg cursor-pointer hover:bg-gray-50 transition-colors group">
                     <span class="font-bold text-gray-900 group-hover:text-emerald-700 transition-colors">{{ item.title
                         }}</span>

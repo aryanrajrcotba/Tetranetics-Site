@@ -1,11 +1,12 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { RouterModule } from '@angular/router';
 import { Header } from '../../components/header/header';
 
 @Component({
   selector: 'app-dashboard',
   standalone: true,
-  imports: [CommonModule, Header],
+  imports: [CommonModule, RouterModule, Header],
   templateUrl: './dashboard.html',
   styleUrl: './dashboard.css'
 })
@@ -14,7 +15,7 @@ export class Dashboard {
     {
       title: 'Cloud Hosted Platform',
       isOpen: true,
-      content: 'Scalable and secure cloud communication solutions tailored for enterprise needs.'
+      content: 'Access powerful software tools from anywhere with our cloud- hosted platforms. Fast, scalable, and cost-effective, our cloud solutions are perfect for modern businesses seeking agility, low maintenance, and 24/7 availability.'
     },
     {
       title: 'Ai Enabled Innovations',
