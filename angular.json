@@ -6,7 +6,7 @@
   },
   "newProjectRoot": "projects",
   "projects": {
-    "kamini-app": {
+    "tetranetic-app": {
       "projectType": "application",
       "schematics": {},
       "root": "",
@@ -56,10 +56,10 @@
           "builder": "@angular/build:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "kamini-app:build:production"
+              "buildTarget": "tetranetic-app:build:production"
             },
             "development": {
-              "buildTarget": "kamini-app:build:development"
+              "buildTarget": "tetranetic-app:build:development"
             }
           },
           "defaultConfiguration": "development"
